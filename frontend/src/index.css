@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-bg-primary text-zinc-100;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04';
+  }
+  ::selection {
+    @apply bg-accent-blue/30 text-white;
+  }
+  ::-webkit-scrollbar {
+    @apply h-1.5 w-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-bg-primary;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-bg-border;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-600;
+  }
+  button,
+  a,
+  input {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 focus-visible:ring-offset-0;
+  }
+}
+
+@layer components {
+  /* Surface card used across all pages */
+  .card {
+    @apply rounded-xl border border-bg-border bg-bg-card p-4 shadow-card sm:p-5;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 55%);
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-600/70 hover:shadow-card-hover;
+  }
+
+  /* Section heading inside a card */
+  .card-title {
+    @apply text-sm font-semibold tracking-tight text-zinc-100;
+  }
+
+  /* Filter / category chip */
+  .chip {
+    @apply rounded-full border border-bg-border px-3 py-1 text-xs text-zinc-400 transition-all duration-150 hover:border-zinc-500 hover:text-zinc-200;
+  }
+  .chip-active {
+    @apply rounded-full border border-accent-blue/50 bg-accent-blue/15 px-3 py-1 text-xs font-medium text-accent-blue transition-all duration-150;
+  }
+
+  /* Small tag/badge */
+  .badge {
+    @apply rounded-md bg-bg-hover px-1.5 py-0.5 text-[11px] text-zinc-400;
+  }
+
+  /* Numeric values align in columns */
+  .num {
+    @apply font-mono tabular-nums;
+  }
+
+  /* Table header / row defaults */
+  .th {
+    @apply pb-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500;
+  }
+  .table-row {
+    @apply border-b border-bg-border/40 transition-colors last:border-0 hover:bg-bg-hover/60;
+  }
+
+  /* Skeleton shimmer block */
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-bg-hover/80;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  }
+
+  /* Gradient brand text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-blue via-accent-cyan to-accent-purple bg-clip-text text-transparent;
+  }
+}

@@ -1,0 +1,1 @@
+import{j as e}from"./index-CYgcM64f.js";function a({title:s,subtitle:t,actions:i}){return e.jsxs("div",{className:"flex flex-wrap items-end justify-between gap-3",children:[e.jsxs("div",{children:[e.jsx("h1",{className:"text-2xl font-bold tracking-tight text-white",children:s}),t&&e.jsx("p",{className:"mt-1.5 text-sm text-zinc-500",children:t})]}),i]})}export{a as P};
