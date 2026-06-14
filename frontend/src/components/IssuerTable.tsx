@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { TrendingUp, TrendingDown } from 'lucide-react';
+import IssuerLogo from './IssuerLogo';
 import { formatTvl, formatPct, formatApy, formatNumber } from '../utils/format';
 import type { Issuer } from '../types';
 
@@ -32,12 +33,12 @@ export default function IssuerTable({ issuers, showRank = true }: Props) {
               )}
               <td className="py-3 pr-4">
                 <div className="flex items-center gap-2.5">
-                  <div
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white shadow-card"
-                    style={{ background: issuer.color }}
-                  >
-                    {issuer.logo}
-                  </div>
+                  <IssuerLogo
+                    src={issuer.logoUrl}
+                    initials={issuer.logo}
+                    color={issuer.color}
+                    name={issuer.name}
+                  />
                   <div>
                     <Link
                       to={`/issuers/${issuer.id}`}

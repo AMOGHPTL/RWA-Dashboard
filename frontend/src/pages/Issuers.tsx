@@ -4,6 +4,7 @@ import { useApi } from '../hooks/useApi';
 import PageHeader from '../components/PageHeader';
 import IssuerTable from '../components/IssuerTable';
 import ErrorBanner from '../components/ErrorBanner';
+import EmptyState from '../components/EmptyState';
 import { TableSkeleton } from '../components/Skeleton';
 import type { Issuer } from '../types';
 
@@ -27,7 +28,7 @@ export default function Issuers() {
   if (error) return <ErrorBanner message={error} onRetry={refetch} />;
 
   return (
-    <div className="animate-fade-up space-y-5">
+    <div className="animate-fade-up space-y-6">
       <PageHeader
         title="Issuers"
         subtitle="All RWA issuers tracked by DeFiLlama, sorted by on-chain market cap."
@@ -62,7 +63,14 @@ export default function Issuers() {
         <p className="mb-3 text-xs text-zinc-500">
           <span className="num font-semibold text-zinc-300">{filtered.length}</span> issuers
         </p>
-        <IssuerTable issuers={filtered} />
+        {filtered.length === 0 ? (
+          <EmptyState
+            title="No issuers match"
+            message="No issuers match your search or category filter."
+          />
+        ) : (
+          <IssuerTable issuers={filtered} />
+        )}
       </div>
     </div>
   );

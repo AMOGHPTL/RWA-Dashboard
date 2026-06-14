@@ -50,7 +50,7 @@ export default function Chains() {
     : [];
 
   return (
-    <div className="animate-fade-up space-y-5">
+    <div className="animate-fade-up space-y-6">
       <PageHeader title="Chains" subtitle="RWA market cap distribution across blockchains." />
 
       {/* Bar chart */}

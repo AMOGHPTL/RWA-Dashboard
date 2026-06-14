@@ -151,6 +151,7 @@ export async function getEnrichedIssuers() {
       llamaSlug:   proto.slug,
       category:    reg?.category    ?? inferCategory(proto),
       logo:        reg?.logo        ?? proto.name.slice(0, 2).toUpperCase(),
+      logoUrl:     reg?.logoUrl     ?? proto.logo ?? null,
       color:       reg?.color       ?? slugToColor(proto.slug),
       tvl:         mcap,
       tvl24hChange: proto.change_1d  ?? 0,
@@ -172,6 +173,7 @@ export async function getEnrichedIssuers() {
     const deps = deployments.filter(d => d.issuerId === issuer.id);
     enriched.push({
       ...issuer,
+      logoUrl: issuer.logoUrl ?? null,
       tvl: fallback,
       tvl24hChange: 0, tvl7dChange: 0, tvl30dChange: 0,
       chains: deps.map(d => d.chain).filter((v, i, a) => a.indexOf(v) === i),
@@ -384,6 +386,7 @@ export async function getAssets() {
         apy: issuer.apy,
         holderCount: issuer.holderCount,
         logo: issuer.logo,
+        logoUrl: issuer.logoUrl ?? null,
         color: issuer.color,
       });
       continue;
@@ -421,6 +424,7 @@ export async function getAssets() {
         apy: issuer.apy,
         holderCount: issuer.holderCount,
         logo: issuer.logo,
+        logoUrl: issuer.logoUrl ?? null,
         color: issuer.color,
       });
     }

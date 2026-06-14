@@ -28,7 +28,8 @@ export default function Overview() {
   const overview = useApi<OverviewData>('/api/overview');
   const history = useApi<TvlPoint[]>('/api/overview/history');
   const catHistory = useApi<CategoryHistoryPoint[]>('/api/overview/history/categories');
-  const [range, setRange] = useState<Range>(null);
+  const [tvlRange, setTvlRange] = useState<Range>(null);
+  const [catRange, setCatRange] = useState<Range>(null);
 
   // 30d change computed from history (DeFiLlama summary endpoints don't expose change_1m)
   const change30d = useMemo(() => {
@@ -45,8 +46,8 @@ export default function Overview() {
   );
   const d = overview.data!;
 
-  const slicedHistory = history.data ? (range ? history.data.slice(-range) : history.data) : [];
-  const slicedCatHistory = catHistory.data ? (range ? catHistory.data.slice(-range) : catHistory.data) : [];
+  const slicedHistory = history.data ? (tvlRange ? history.data.slice(-tvlRange) : history.data) : [];
+  const slicedCatHistory = catHistory.data ? (catRange ? catHistory.data.slice(-catRange) : catHistory.data) : [];
 
   // Derive active categories from the category history data
   const activeCategories = catHistory.data?.length
@@ -98,7 +99,7 @@ export default function Overview() {
       <div className="card">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="card-title">Total RWA Market Cap</h2>
-          <RangeSelector value={range} onChange={setRange} />
+          <RangeSelector value={tvlRange} onChange={setTvlRange} />
         </div>
         {history.loading ? (
           <LoadingSpinner text="Loading chart…" />
@@ -111,7 +112,7 @@ export default function Overview() {
       <div className="card">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="card-title">Market Cap by Category Over Time</h2>
-          <RangeSelector value={range} onChange={setRange} />
+          <RangeSelector value={catRange} onChange={setCatRange} />
         </div>
         {catHistory.loading ? (
           <LoadingSpinner text="Loading chart…" />

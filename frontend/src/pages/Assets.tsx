@@ -4,6 +4,8 @@ import { Search, ChevronUp, ChevronDown, TrendingUp, TrendingDown, ExternalLink 
 import { useApi } from '../hooks/useApi';
 import PageHeader from '../components/PageHeader';
 import ErrorBanner from '../components/ErrorBanner';
+import EmptyState from '../components/EmptyState';
+import IssuerLogo from '../components/IssuerLogo';
 import { TableSkeleton } from '../components/Skeleton';
 import { formatTvl, formatPct, formatApy, formatNumber, truncateAddress } from '../utils/format';
 import type { Asset } from '../types';
@@ -62,7 +64,7 @@ export default function Assets() {
   const activeCategories = ALL_CATEGORIES.filter(c => c === 'All' || (data ?? []).some(a => a.category === c));
 
   return (
-    <div className="animate-fade-up space-y-5">
+    <div className="animate-fade-up space-y-6">
       <PageHeader
         title="Assets"
         subtitle="All tracked on-chain token deployments — sorted by market cap."
@@ -113,6 +115,12 @@ export default function Assets() {
         <p className="mb-3 text-xs text-zinc-500">
           <span className="num font-semibold text-zinc-300">{filtered.length}</span> tokens
         </p>
+        {filtered.length === 0 ? (
+          <EmptyState
+            title="No tokens match"
+            message="No tokens match your search, chain, or category filter."
+          />
+        ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -175,12 +183,12 @@ export default function Assets() {
                   <td className="num py-3 pr-3 text-xs text-zinc-500">{idx + 1}</td>
                   <td className="py-3 pr-4">
                     <div className="flex items-center gap-2.5">
-                      <div
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white shadow-card"
-                        style={{ background: asset.color }}
-                      >
-                        {asset.logo}
-                      </div>
+                      <IssuerLogo
+                        src={asset.logoUrl}
+                        initials={asset.logo}
+                        color={asset.color}
+                        name={asset.issuerName}
+                      />
                       <div>
                         <div className="flex items-center gap-1.5">
                           <span className="num font-semibold text-white">{asset.symbol}</span>
@@ -246,6 +254,7 @@ export default function Assets() {
             </tbody>
           </table>
         </div>
+        )}
       </div>
     </div>
   );

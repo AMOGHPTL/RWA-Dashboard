@@ -59,6 +59,9 @@ export const issuers = [
     llamaSlug: null,
     category: CATEGORIES.TREASURY,
     logo: 'FT',
+    // Not on DeFiLlama's icon CDN — point at the company logo directly.
+    // (Optional `logoUrl` overrides the DeFiLlama icon for any issuer.)
+    logoUrl: 'https://logo.clearbit.com/franklintempleton.com',
     color: '#1565C0',
   },
   {

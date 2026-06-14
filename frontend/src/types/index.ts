@@ -15,6 +15,7 @@ export interface Issuer {
   llamaSlug: string | null;
   category: string;
   logo: string;
+  logoUrl?: string | null;
   color: string;
   tvl: number;
   tvl24hChange: number;
@@ -84,6 +85,7 @@ export interface Asset {
   apy: number;
   holderCount: number;
   logo: string;
+  logoUrl?: string | null;
   color: string;
 }
 

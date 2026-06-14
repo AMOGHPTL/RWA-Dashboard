@@ -22,7 +22,7 @@ export default function Categories() {
   const totalTvl = data.reduce((s, c) => s + c.tvl, 0);
 
   return (
-    <div className="animate-fade-up space-y-5">
+    <div className="animate-fade-up space-y-6">
       <PageHeader title="Categories" subtitle="RWA market cap breakdown by asset class." />
 
       {/* Pie chart + summary */}

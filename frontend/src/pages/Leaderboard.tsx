@@ -4,6 +4,7 @@ import { TrendingUp, TrendingDown, Trophy, Zap, BarChart2, Link2 } from 'lucide-
 import { useApi } from '../hooks/useApi';
 import PageHeader from '../components/PageHeader';
 import ErrorBanner from '../components/ErrorBanner';
+import IssuerLogo from '../components/IssuerLogo';
 import { TableSkeleton } from '../components/Skeleton';
 import { CATEGORY_COLORS } from '../components/StackedAreaChart';
 import { formatTvl, formatPct } from '../utils/format';
@@ -29,12 +30,12 @@ function MoverRow({ issuer, showChange }: { issuer: Issuer; showChange: number }
   return (
     <div className="flex items-center justify-between border-b border-bg-border/40 py-2.5 last:border-0">
       <div className="flex items-center gap-2.5">
-        <div
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white shadow-card"
-          style={{ background: issuer.color }}
-        >
-          {issuer.logo}
-        </div>
+        <IssuerLogo
+          src={issuer.logoUrl}
+          initials={issuer.logo}
+          color={issuer.color}
+          name={issuer.name}
+        />
         <div>
           <Link to={`/issuers/${issuer.id}`} className="text-sm font-semibold text-white transition-colors hover:text-accent-blue">
             {issuer.name}
@@ -71,7 +72,7 @@ export default function Leaderboard() {
   ];
 
   return (
-    <div className="animate-fade-up space-y-5">
+    <div className="animate-fade-up space-y-6">
       <PageHeader title="Leaderboard" subtitle="Rankings across issuers, categories, and chains." />
 
       {/* Tab nav */}
@@ -120,12 +121,12 @@ export default function Leaderboard() {
                       </td>
                       <td className="py-3 pr-4">
                         <div className="flex items-center gap-2.5">
-                          <div
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white shadow-card"
-                            style={{ background: issuer.color }}
-                          >
-                            {issuer.logo}
-                          </div>
+                          <IssuerLogo
+                            src={issuer.logoUrl}
+                            initials={issuer.logo}
+                            color={issuer.color}
+                            name={issuer.name}
+                          />
                           <div>
                             <Link to={`/issuers/${issuer.id}`} className="font-semibold text-white transition-colors hover:text-accent-blue">
                               {issuer.name}

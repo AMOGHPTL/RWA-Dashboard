@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink, Globe, TrendingUp, TrendingDown } from 'lucide
 import { useApi } from '../hooks/useApi';
 import TvlAreaChart from '../components/TvlAreaChart';
 import ErrorBanner from '../components/ErrorBanner';
+import IssuerLogo from '../components/IssuerLogo';
 import { PageSkeleton } from '../components/Skeleton';
 import { formatTvl, formatPct, formatApy, formatNumber, formatDate, truncateAddress } from '../utils/format';
 import type { Issuer } from '../types';
@@ -27,7 +28,7 @@ export default function IssuerDetail() {
   const isPositive = issuer.tvl24hChange >= 0;
 
   return (
-    <div className="animate-fade-up space-y-5">
+    <div className="animate-fade-up space-y-6">
       {/* Back nav */}
       <Link
         to="/issuers"
@@ -41,12 +42,13 @@ export default function IssuerDetail() {
       <div className="card">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div
-              className="flex h-14 w-14 items-center justify-center rounded-xl text-sm font-bold text-white shadow-card-hover"
-              style={{ background: issuer.color }}
-            >
-              {issuer.logo}
-            </div>
+            <IssuerLogo
+              src={issuer.logoUrl}
+              initials={issuer.logo}
+              color={issuer.color}
+              name={issuer.name}
+              size={56}
+            />
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-white">{issuer.name}</h1>
               <span className="badge mt-1 inline-block">{issuer.category}</span>
