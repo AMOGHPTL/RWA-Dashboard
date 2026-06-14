@@ -28,7 +28,7 @@ export default function Categories() {
       {/* Pie chart + summary */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="card">
-          <h2 className="card-title mb-2">TVL Distribution</h2>
+          <h2 className="card-title mb-2">Market Cap Distribution</h2>
           <CategoryPieChart data={pieData} />
         </div>
         <div className="card">

@@ -64,7 +64,7 @@ export default function Leaderboard() {
   const totalTvl = data.byTvl.reduce((s, i) => s + i.tvl, 0);
 
   const tabs: { key: Tab; label: string; icon: typeof Trophy }[] = [
-    { key: 'tvl', label: 'Top by TVL', icon: Trophy },
+    { key: 'tvl', label: 'Top by Market Cap', icon: Trophy },
     { key: 'movers', label: 'Movers', icon: Zap },
     { key: 'category', label: 'By Category', icon: BarChart2 },
     { key: 'chain', label: 'By Chain', icon: Link2 },
@@ -95,14 +95,14 @@ export default function Leaderboard() {
       {/* Top by TVL */}
       {tab === 'tvl' && (
         <div className="card">
-          <h2 className="card-title mb-4">Top 10 Issuers by TVL</h2>
+          <h2 className="card-title mb-4">Top 10 Issuers by Market Cap</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-bg-border text-left">
                   <th className="th pr-3">#</th>
                   <th className="th pr-4">Issuer</th>
-                  <th className="th pr-4 text-right">TVL</th>
+                  <th className="th pr-4 text-right">Market Cap</th>
                   <th className="th pr-4 text-right">Share</th>
                   <th className="th hidden pr-4 text-right md:table-cell">24h</th>
                   <th className="th hidden text-right md:table-cell">7d</th>

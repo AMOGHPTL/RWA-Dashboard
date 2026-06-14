@@ -1,11 +1,42 @@
 import { issuers, deployments, CATEGORIES } from '../registry/tokens.js';
-import { getAllRwaProtocols, getProtocolHistory, getBatchPrices } from './defiLlama.js';
+import { getAllRwaProtocols, getAllProtocols, getProtocolHistory, getBatchPrices } from './defiLlama.js';
 
-// Fallback market caps — only used for registry entries that DeFiLlama doesn't track
+// Fallback market caps — only for registry entries DeFiLlama doesn't track at all.
+// Keep these sourced to a real figure and dated so they can be re-verified.
 const FALLBACK_MCAP = {
-  'swarm-markets': 12_000_000,
-  'realtoken': 55_000_000,
+  // Franklin OnChain US Gov Money Fund (BENJI suite AUM, ~Apr 2026). Not listed on DeFiLlama.
+  'franklin-templeton': 1_980_000_000,
 };
+
+// Drop auto-discovered (non-registry) protocols below this market cap to cut dust/dead rows.
+// Registry-curated issuers are always kept regardless of size.
+const MIN_AUTODISCOVER_MCAP = 1_000_000;
+
+// Published reference APYs for curated issuers (annualized %, ~Jun 2026). 0 = non-yield-bearing.
+// Used when known; everything else falls back to a deterministic category estimate.
+const REFERENCE_APY = {
+  'blackrock-buidl': 4.3,
+  'ondo-finance': 5.0,
+  'hashnote': 4.5,
+  'franklin-templeton': 4.2,
+  'superstate': 4.4,
+  'openeden': 4.4,
+  'spiko': 4.0,
+  'mountain-protocol': 4.3,
+  'matrixdock': 4.4,
+  'paxos-gold': 0,
+  'tether-gold': 0,
+};
+
+// Stable 0..1 hash from a string — deterministic stand-in for Math.random per issuer.
+function seededUnit(str) {
+  let hash = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return ((hash >>> 0) % 100000) / 100000;
+}
 
 // Infer our category label from a DeFiLlama protocol's name/slug when it's not in our registry
 function inferCategory(proto) {
@@ -31,16 +62,21 @@ function slugToColor(slug) {
   return palette[Math.abs(hash) % palette.length];
 }
 
+// Deterministic holder estimate — seeded by id so the value is stable across refreshes
+// instead of jumping randomly every time the 5-min cache expires.
 function estimateHolders(id, mcap) {
-  if (mcap > 1_000_000_000) return Math.floor(300 + Math.random() * 200);
-  if (mcap > 100_000_000)  return Math.floor(80  + Math.random() * 120);
-  if (mcap > 10_000_000)   return Math.floor(20  + Math.random() * 60);
-  return Math.floor(5 + Math.random() * 20);
+  const u = seededUnit(id);
+  if (mcap > 1_000_000_000) return Math.floor(300 + u * 200);
+  if (mcap > 100_000_000)  return Math.floor(80  + u * 120);
+  if (mcap > 10_000_000)   return Math.floor(20  + u * 60);
+  return Math.floor(5 + u * 20);
 }
 
-function estimateApy(category) {
+// Deterministic APY estimate within the category's realistic band, seeded by id.
+// Prefer REFERENCE_APY (published real figures) at the call site.
+function estimateApy(category, id = '') {
   const ranges = {
-    [CATEGORIES.TREASURY]:      { min: 3.5, max: 6.5 },
+    [CATEGORIES.TREASURY]:      { min: 4.0, max: 5.3 },
     [CATEGORIES.PRIVATE_CREDIT]:{ min: 8.0, max: 14.0 },
     [CATEGORIES.REAL_ESTATE]:   { min: 5.0, max: 9.0 },
     [CATEGORIES.COMMODITY]:     { min: 0,   max: 0 },
@@ -48,7 +84,12 @@ function estimateApy(category) {
     [CATEGORIES.EQUITY]:        { min: 0,   max: 0 },
   };
   const r = ranges[category] ?? { min: 0, max: 0 };
-  return +(r.min + Math.random() * (r.max - r.min)).toFixed(2);
+  return +(r.min + seededUnit(id || category) * (r.max - r.min)).toFixed(2);
+}
+
+// Real APY when published, otherwise a stable category-based estimate.
+function resolveApy(id, category) {
+  return REFERENCE_APY[id] ?? estimateApy(category, id);
 }
 
 // Build lookup maps from our curated registry (slug → entry, name → entry)
@@ -67,9 +108,26 @@ export async function getEnrichedIssuers() {
   const rwaProtos = await getAllRwaProtocols();
   const { bySlug, byName } = buildRegistryLookup();
 
+  // ── Curated supplement: registry issuers DeFiLlama files under a non-RWA
+  // category (e.g. Maple→"Lending", Goldfinch→"RWA Lending", TrueFi, Swarm).
+  // Pull these by slug from the full protocol list so they show live data
+  // instead of being dropped or stuck on a stale hardcoded fallback. ────────
+  const rwaSlugs = new Set(rwaProtos.map(p => p.slug));
+  const curatedSlugs = issuers
+    .map(i => i.llamaSlug)
+    .filter(slug => slug && !rwaSlugs.has(slug));
+
+  let extraProtos = [];
+  if (curatedSlugs.length > 0) {
+    const allProtos = await getAllProtocols();
+    const wanted = new Set(curatedSlugs);
+    extraProtos = allProtos.filter(p => wanted.has(p.slug));
+  }
+
+  const protos = [...rwaProtos, ...extraProtos];
   const seenIds = new Set();
 
-  const enriched = rwaProtos.map(proto => {
+  const enriched = protos.map(proto => {
     // Try to match against our curated registry for richer metadata
     const reg = bySlug.get(proto.slug) ?? byName.get(proto.name.toLowerCase());
 
@@ -102,7 +160,7 @@ export async function getEnrichedIssuers() {
       chainTvls,
       assets:      reg ? deployments.filter(d => d.issuerId === reg.id) : [],
       holderCount: estimateHolders(id, mcap),
-      apy:         estimateApy(reg?.category ?? inferCategory(proto)),
+      apy:         resolveApy(id, reg?.category ?? inferCategory(proto)),
     };
   });
 
@@ -120,11 +178,19 @@ export async function getEnrichedIssuers() {
       chainTvls: {},
       assets: deps,
       holderCount: estimateHolders(issuer.id, fallback),
-      apy: estimateApy(issuer.category),
+      apy: resolveApy(issuer.id, issuer.category),
     });
   }
 
-  return enriched.sort((a, b) => b.tvl - a.tvl);
+  // ── Trim dust: drop auto-discovered protocols with zero/negligible market
+  // cap (DeFiLlama lists ~150 RWA protocols, many dead or <$1M). Always keep
+  // curated registry issuers so small ones (TrueFi, Swarm, Goldfinch) stay. ──
+  const curatedIds = new Set(issuers.map(i => i.id));
+  const cleaned = enriched.filter(i =>
+    curatedIds.has(i.id) || i.tvl >= MIN_AUTODISCOVER_MCAP
+  );
+
+  return cleaned.sort((a, b) => b.tvl - a.tvl);
 }
 
 export async function getOverview() {

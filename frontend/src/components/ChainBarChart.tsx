@@ -21,7 +21,7 @@ function CustomTooltip({ active, payload, label }: any) {
   return (
     <div className="rounded-lg border border-bg-border bg-bg-secondary/95 px-3 py-2 text-xs shadow-card-hover backdrop-blur">
       <p className="font-semibold text-white">{label}</p>
-      <p className="num text-zinc-400">TVL: {formatTvl(payload[0].value)}</p>
+      <p className="num text-zinc-400">Mcap: {formatTvl(payload[0].value)}</p>
     </div>
   );
 }

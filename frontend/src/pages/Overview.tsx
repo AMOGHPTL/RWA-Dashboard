@@ -110,7 +110,7 @@ export default function Overview() {
       {/* Category stacked area chart */}
       <div className="card">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="card-title">TVL by Category Over Time</h2>
+          <h2 className="card-title">Market Cap by Category Over Time</h2>
           <RangeSelector value={range} onChange={setRange} />
         </div>
         {catHistory.loading ? (
@@ -147,11 +147,11 @@ export default function Overview() {
       {/* Category pie + Chain bar */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="card">
-          <h2 className="card-title mb-3">TVL by Category</h2>
+          <h2 className="card-title mb-3">Market Cap by Category</h2>
           <CategoryPieChart data={d.categoryBreakdown} />
         </div>
         <div className="card">
-          <h2 className="card-title mb-3">TVL by Chain</h2>
+          <h2 className="card-title mb-3">Market Cap by Chain</h2>
           <ChainBarChart data={d.chainBreakdown} />
         </div>
       </div>
