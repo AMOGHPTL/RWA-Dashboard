@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+﻿import { NavLink } from 'react-router-dom';
 import { BarChart3, Layers, Tag, Link2, Coins, Trophy, Sparkles } from 'lucide-react';
 
 const links = [
@@ -19,7 +19,7 @@ export default function Navbar() {
             <Sparkles size={15} className="text-white" />
           </div>
           <div className="leading-tight">
-            <span className="block text-sm font-bold tracking-tight text-white">
+            <span className="block text-sm font-bold tracking-tight text-zinc-100">
               ScripFi <span className="text-gradient">RWA</span>
             </span>
             <span className="hidden text-[10px] font-medium text-zinc-500 sm:block">
@@ -51,3 +51,4 @@ export default function Navbar() {
     </header>
   );
 }
+

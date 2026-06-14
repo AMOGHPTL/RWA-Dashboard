@@ -139,7 +139,7 @@ export default function Overview() {
                 />
               </div>
               <span className="num w-12 text-right text-zinc-400">{cat.dominancePct}%</span>
-              <span className="num w-20 text-right font-medium text-white">{formatTvl(cat.tvl)}</span>
+              <span className="num w-20 text-right font-medium text-zinc-100">{formatTvl(cat.tvl)}</span>
             </div>
           ))}
         </div>
@@ -162,7 +162,7 @@ export default function Overview() {
         <div className="mb-4 flex items-center justify-between">
           <h2 className="card-title">Top Issuers</h2>
           <Link to="/issuers" className="text-xs font-medium text-accent-blue hover:underline">
-            View all →
+            View all â†’
           </Link>
         </div>
         <IssuerTable issuers={d.topIssuers} />
@@ -170,3 +170,4 @@ export default function Overview() {
     </div>
   );
 }
+

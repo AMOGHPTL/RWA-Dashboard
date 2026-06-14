@@ -1,4 +1,4 @@
-import {
+﻿import {
   AreaChart,
   Area,
   XAxis,
@@ -38,12 +38,12 @@ function CustomTooltip({ active, payload, label }: any) {
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.color }} />
             <span className="text-zinc-400">{p.dataKey}</span>
           </span>
-          <span className="num font-medium text-white">{formatTvl(p.value)}</span>
+          <span className="num font-medium text-zinc-100">{formatTvl(p.value)}</span>
         </div>
       ))}
       <div className="mt-1.5 flex items-center justify-between border-t border-bg-border pt-1.5">
         <span className="text-zinc-500">Total</span>
-        <span className="font-semibold text-white">{formatTvl(total)}</span>
+        <span className="font-semibold text-zinc-100">{formatTvl(total)}</span>
       </div>
     </div>
   );
@@ -87,7 +87,7 @@ export default function StackedAreaChart({ data, categories, height = 280 }: Pro
             );
           })}
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#1c2330" vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke="#ebebee" vertical={false} />
         <XAxis
           dataKey="date"
           tickFormatter={tickFormatter}
@@ -116,7 +116,7 @@ export default function StackedAreaChart({ data, categories, height = 280 }: Pro
               strokeWidth={1.5}
               fill={`url(#grad-cat-${cat.replace(/\s+/g, '-')})`}
               dot={false}
-              activeDot={{ r: 3, fill: color, stroke: '#0a0d13', strokeWidth: 2 }}
+              activeDot={{ r: 3, fill: color, stroke: '#ffffff', strokeWidth: 2 }}
             />
           );
         })}
@@ -124,3 +124,4 @@ export default function StackedAreaChart({ data, categories, height = 280 }: Pro
     </ResponsiveContainer>
   );
 }
+

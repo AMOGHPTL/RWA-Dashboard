@@ -1,4 +1,4 @@
-import { AlertCircle, RefreshCw } from 'lucide-react';
+﻿import { AlertCircle, RefreshCw } from 'lucide-react';
 
 interface Props {
   message: string;
@@ -15,7 +15,7 @@ export default function ErrorBanner({ message, onRetry }: Props) {
       {onRetry && (
         <button
           onClick={onRetry}
-          className="flex shrink-0 items-center gap-1.5 rounded-lg border border-bg-border bg-bg-card px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white"
+          className="flex shrink-0 items-center gap-1.5 rounded-lg border border-bg-border bg-bg-card px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100"
         >
           <RefreshCw size={12} />
           Retry
@@ -24,3 +24,4 @@ export default function ErrorBanner({ message, onRetry }: Props) {
     </div>
   );
 }
+

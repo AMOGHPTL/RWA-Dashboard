@@ -1,4 +1,4 @@
-export const RANGES = [
+﻿export const RANGES = [
   { label: '30d', days: 30 },
   { label: '90d', days: 90 },
   { label: 'All', days: null },
@@ -30,3 +30,4 @@ export default function RangeSelector({ value, onChange }: Props) {
     </div>
   );
 }
+

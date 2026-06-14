@@ -47,3 +47,4 @@ export function TableSkeleton({ rows = 8 }: { rows?: number }) {
     </div>
   );
 }
+

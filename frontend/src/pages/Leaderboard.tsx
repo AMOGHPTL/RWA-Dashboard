@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TrendingUp, TrendingDown, Trophy, Zap, BarChart2, Link2 } from 'lucide-react';
 import { useApi } from '../hooks/useApi';
@@ -37,14 +37,14 @@ function MoverRow({ issuer, showChange }: { issuer: Issuer; showChange: number }
           name={issuer.name}
         />
         <div>
-          <Link to={`/issuers/${issuer.id}`} className="text-sm font-semibold text-white transition-colors hover:text-accent-blue">
+          <Link to={`/issuers/${issuer.id}`} className="text-sm font-semibold text-zinc-100 transition-colors hover:text-accent-blue">
             {issuer.name}
           </Link>
           <p className="text-[11px] text-zinc-500">{issuer.category}</p>
         </div>
       </div>
       <div className="text-right">
-        <p className="num text-sm font-semibold text-white">{formatTvl(issuer.tvl)}</p>
+        <p className="num text-sm font-semibold text-zinc-100">{formatTvl(issuer.tvl)}</p>
         <span className={`flex items-center justify-end gap-0.5 text-xs font-semibold ${isPos ? 'text-accent-green' : 'text-accent-red'}`}>
           {isPos ? <TrendingUp size={11} /> : <TrendingDown size={11} />}
           {formatPct(showChange)}
@@ -128,14 +128,14 @@ export default function Leaderboard() {
                             name={issuer.name}
                           />
                           <div>
-                            <Link to={`/issuers/${issuer.id}`} className="font-semibold text-white transition-colors hover:text-accent-blue">
+                            <Link to={`/issuers/${issuer.id}`} className="font-semibold text-zinc-100 transition-colors hover:text-accent-blue">
                               {issuer.name}
                             </Link>
                             <p className="text-[11px] text-zinc-500">{issuer.category}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="num py-3 pr-4 text-right font-semibold text-white">
+                      <td className="num py-3 pr-4 text-right font-semibold text-zinc-100">
                         {formatTvl(issuer.tvl)}
                       </td>
                       <td className="py-3 pr-4 text-right">
@@ -232,7 +232,7 @@ export default function Leaderboard() {
                       <span className="text-zinc-600">{cat.count} issuers</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="num font-semibold text-white">{formatTvl(cat.tvl)}</span>
+                      <span className="num font-semibold text-zinc-100">{formatTvl(cat.tvl)}</span>
                       <span className="num w-10 text-right text-zinc-400">{cat.dominancePct}%</span>
                     </div>
                   </div>
@@ -265,7 +265,7 @@ export default function Leaderboard() {
                       <span className="font-medium text-zinc-200">{chain.chain}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="num font-semibold text-white">{formatTvl(chain.tvl)}</span>
+                      <span className="num font-semibold text-zinc-100">{formatTvl(chain.tvl)}</span>
                       <span className="num w-10 text-right text-zinc-400">{chain.dominancePct}%</span>
                     </div>
                   </div>
@@ -284,3 +284,4 @@ export default function Leaderboard() {
     </div>
   );
 }
+

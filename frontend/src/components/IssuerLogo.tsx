@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 
 interface Props {
   /** Real logo image URL (e.g. from DeFiLlama). When absent or failing to load,
@@ -50,3 +50,4 @@ export default function IssuerLogo({
     </div>
   );
 }
+

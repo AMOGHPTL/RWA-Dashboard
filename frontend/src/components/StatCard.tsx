@@ -1,4 +1,4 @@
-import { TrendingUp, TrendingDown } from 'lucide-react';
+﻿import { TrendingUp, TrendingDown } from 'lucide-react';
 
 interface Props {
   label: string;
@@ -11,11 +11,11 @@ export default function StatCard({ label, value, change, sub }: Props) {
   const isPositive = (change ?? 0) >= 0;
 
   return (
-    <div className="card card-hover">
+    <div className="card">
       <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
         {label}
       </p>
-      <p className="num text-2xl font-bold tracking-tight text-white">{value}</p>
+      <p className="num text-2xl font-bold tracking-tight text-zinc-100">{value}</p>
 
       <div className="mt-2 flex items-center gap-2">
         {change !== undefined && (
@@ -36,3 +36,4 @@ export default function StatCard({ label, value, change, sub }: Props) {
     </div>
   );
 }
+

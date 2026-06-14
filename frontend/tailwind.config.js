@@ -4,20 +4,40 @@ export default {
   theme: {
     extend: {
       colors: {
+        // White cards floating on a soft gray page; pink in the accents below
         bg: {
-          primary: '#0a0d13',
-          secondary: '#0f131b',
-          card: '#12161f',
-          hover: '#1a202c',
-          border: '#222936',
+          primary: '#f1f0f3',   // light gray page so white cards stand out
+          secondary: '#ffffff', // elevated surfaces / tooltips
+          card: '#ffffff',
+          hover: '#fce7f3',     // subtle pink hover wash
+          border: '#f0d9e6',    // soft pink hairline / card edge
         },
+        // Pink-forward accents (blue/purple/cyan repurposed as pink shades
+        // so existing gradients become a pink ramp)
         accent: {
-          blue: '#5b9dff',
-          green: '#3fd17c',
-          red: '#ff6b6b',
-          yellow: '#e3b341',
-          purple: '#bc8cff',
-          cyan: '#56d4dd',
+          blue: '#ec4899',   // primary pink
+          green: '#16a34a',  // darker green for contrast on white
+          red: '#e11d48',    // rose
+          yellow: '#d97706',
+          purple: '#db2777', // deep magenta-pink
+          cyan: '#f472b6',   // light pink
+        },
+        // Inverted neutral ramp: the app was authored for a dark theme where
+        // low numbers (zinc-100) meant bright text. Inverting keeps that
+        // hierarchy correct on a light background — zinc-100 reads dark,
+        // zinc-500 stays muted — without touching every component class.
+        zinc: {
+          50: '#09090b',
+          100: '#18181b',
+          200: '#27272a',
+          300: '#3f3f46',
+          400: '#52525b',
+          500: '#71717a',
+          600: '#a1a1aa',
+          700: '#d4d4d8',
+          800: '#e4e4e7',
+          900: '#f4f4f5',
+          950: '#fafafa',
         },
       },
       fontFamily: {
@@ -25,9 +45,9 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
       },
       boxShadow: {
-        card: '0 1px 2px rgba(0,0,0,0.4)',
-        'card-hover': '0 8px 30px -6px rgba(0,0,0,0.5)',
-        glow: '0 0 24px rgba(91,157,255,0.12)',
+        card: '0 1px 3px rgba(24,24,27,0.10), 0 1px 2px rgba(24,24,27,0.06)',
+        'card-hover': '0 10px 30px -6px rgba(24,24,27,0.18)',
+        glow: '0 0 24px rgba(236,72,153,0.25)',
       },
       keyframes: {
         'fade-up': {

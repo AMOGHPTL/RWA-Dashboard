@@ -9,3 +9,4 @@ export default function LoadingSpinner({ text = 'Loading…' }: { text?: string 
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useApi } from '../hooks/useApi';
 import PageHeader from '../components/PageHeader';
@@ -44,7 +44,7 @@ export default function Categories() {
                     <div className="flex items-center gap-3 text-zinc-400">
                       <span>{cat.count} issuers</span>
                       <span className="font-medium text-accent-green">Avg {formatApy(cat.avgApy)} APY</span>
-                      <span className="num font-semibold text-white">{formatTvl(cat.tvl)}</span>
+                      <span className="num font-semibold text-zinc-100">{formatTvl(cat.tvl)}</span>
                     </div>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-bg-hover">
@@ -75,11 +75,11 @@ export default function Categories() {
                     className="h-3 w-3 rounded-full"
                     style={{ background: CATEGORY_COLORS[cat.category] ?? '#5b9dff' }}
                   />
-                  <span className="font-semibold text-white">{cat.category}</span>
+                  <span className="font-semibold text-zinc-100">{cat.category}</span>
                   <span className="badge">{cat.count} issuers</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="num text-sm font-semibold text-white">{formatTvl(cat.tvl)}</span>
+                  <span className="num text-sm font-semibold text-zinc-100">{formatTvl(cat.tvl)}</span>
                   {isOpen ? (
                     <ChevronUp size={16} className="text-zinc-500" />
                   ) : (
@@ -99,3 +99,4 @@ export default function Categories() {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import { SearchX } from 'lucide-react';
+﻿import { SearchX } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 interface Props {
@@ -23,3 +23,4 @@ export default function EmptyState({
     </div>
   );
 }
+

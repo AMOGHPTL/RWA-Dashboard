@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+﻿import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Globe, TrendingUp, TrendingDown } from 'lucide-react';
 import { useApi } from '../hooks/useApi';
@@ -50,7 +50,7 @@ export default function IssuerDetail() {
               size={56}
             />
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-white">{issuer.name}</h1>
+              <h1 className="text-2xl font-bold tracking-tight text-zinc-100">{issuer.name}</h1>
               <span className="badge mt-1 inline-block">{issuer.category}</span>
             </div>
           </div>
@@ -70,22 +70,22 @@ export default function IssuerDetail() {
 
       {/* Key metrics */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-        <div className="card card-hover">
+        <div className="card">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Market Cap</p>
-          <p className="num mt-1.5 text-xl font-bold text-white">{formatTvl(issuer.tvl)}</p>
+          <p className="num mt-1.5 text-xl font-bold text-zinc-100">{formatTvl(issuer.tvl)}</p>
           <span className={`mt-1.5 flex items-center gap-0.5 text-xs font-semibold ${isPositive ? 'text-accent-green' : 'text-accent-red'}`}>
             {isPositive ? <TrendingUp size={11} /> : <TrendingDown size={11} />}
             {formatPct(issuer.tvl24hChange)} 24h
           </span>
         </div>
-        <div className="card card-hover">
+        <div className="card">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">7d Change</p>
           <p className={`num mt-1.5 text-xl font-bold ${issuer.tvl7dChange >= 0 ? 'text-accent-green' : 'text-accent-red'}`}>
             {formatPct(issuer.tvl7dChange)}
           </p>
           <p className="mt-1.5 text-xs text-zinc-500">weekly</p>
         </div>
-        <div className="card card-hover">
+        <div className="card">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">30d Change</p>
           {change30d != null ? (
             <p className={`num mt-1.5 text-xl font-bold ${change30d >= 0 ? 'text-accent-green' : 'text-accent-red'}`}>
@@ -96,12 +96,12 @@ export default function IssuerDetail() {
           )}
           <p className="mt-1.5 text-xs text-zinc-500">monthly</p>
         </div>
-        <div className="card card-hover">
+        <div className="card">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Holders (est.)</p>
-          <p className="num mt-1.5 text-xl font-bold text-white">{formatNumber(issuer.holderCount)}</p>
+          <p className="num mt-1.5 text-xl font-bold text-zinc-100">{formatNumber(issuer.holderCount)}</p>
           <p className="mt-1.5 text-xs text-zinc-500">on-chain addresses</p>
         </div>
-        <div className="card card-hover">
+        <div className="card">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">APY</p>
           <p className={`num mt-1.5 text-xl font-bold ${issuer.apy > 0 ? 'text-accent-green' : 'text-zinc-500'}`}>
             {formatApy(issuer.apy)}
@@ -136,8 +136,8 @@ export default function IssuerDetail() {
             </thead>
             <tbody>
               {issuer.assets.map((asset, idx) => (
-                <tr key={idx} className="table-row">
-                  <td className="py-2.5 pr-4 font-medium text-white">{asset.chain}</td>
+                <tr key={idx} className="border-b border-bg-border/40 last:border-0">
+                  <td className="py-2.5 pr-4 font-medium text-zinc-100">{asset.chain}</td>
                   <td className="py-2.5 pr-4">
                     <span className="num rounded-md bg-accent-blue/10 px-1.5 py-0.5 text-xs font-medium text-accent-blue">
                       {asset.symbol}
@@ -190,3 +190,4 @@ export default function IssuerDetail() {
     </div>
   );
 }
+

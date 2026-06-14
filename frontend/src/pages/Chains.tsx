@@ -94,7 +94,7 @@ export default function Chains() {
                   <div className="h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
                 </div>
                 <span className="num w-10 text-right text-zinc-400">{pct.toFixed(1)}%</span>
-                <span className="num w-20 text-right font-semibold text-white">{formatTvl(chain.tvl)}</span>
+                <span className="num w-20 text-right font-semibold text-zinc-100">{formatTvl(chain.tvl)}</span>
               </div>
             );
           })}
@@ -107,15 +107,15 @@ export default function Chains() {
           const pct = totalTvl > 0 ? (chain.tvl / totalTvl) * 100 : 0;
           const color = chainColor(chain.chain);
           return (
-            <div key={chain.chain} className="card card-hover">
+            <div key={chain.chain} className="card">
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="h-3 w-3 rounded-full" style={{ background: color }} />
-                  <span className="font-semibold text-white">{chain.chain}</span>
+                  <span className="font-semibold text-zinc-100">{chain.chain}</span>
                 </div>
                 <span className="num text-xs text-zinc-500">#{idx + 1}</span>
               </div>
-              <p className="num text-xl font-bold text-white">{formatTvl(chain.tvl)}</p>
+              <p className="num text-xl font-bold text-zinc-100">{formatTvl(chain.tvl)}</p>
               <p className="mt-0.5 text-xs text-zinc-500">{pct.toFixed(1)}% of total RWA Mcap</p>
 
               <div className="mt-3 h-1 overflow-hidden rounded-full bg-bg-hover">
@@ -144,3 +144,4 @@ export default function Chains() {
     </div>
   );
 }
+

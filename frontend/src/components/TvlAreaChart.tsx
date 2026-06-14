@@ -1,4 +1,4 @@
-import {
+﻿import {
   AreaChart,
   Area,
   XAxis,
@@ -21,12 +21,12 @@ function CustomTooltip({ active, payload, label }: any) {
   return (
     <div className="rounded-lg border border-bg-border bg-bg-secondary/95 px-3 py-2 text-xs shadow-card-hover backdrop-blur">
       <p className="text-zinc-400">{shortDate(label)}</p>
-      <p className="num font-semibold text-white">{formatTvl(payload[0].value)}</p>
+      <p className="num font-semibold text-zinc-100">{formatTvl(payload[0].value)}</p>
     </div>
   );
 }
 
-export default function TvlAreaChart({ data, color = '#5b9dff', height = 220 }: Props) {
+export default function TvlAreaChart({ data, color = '#ec4899', height = 220 }: Props) {
   if (!data.length) return (
     <div className="flex items-center justify-center text-zinc-500 text-sm" style={{ height }}>
       No historical data available
@@ -46,7 +46,7 @@ export default function TvlAreaChart({ data, color = '#5b9dff', height = 220 }: 
             <stop offset="95%" stopColor={color} stopOpacity={0} />
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#1c2330" vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke="#ebebee" vertical={false} />
         <XAxis
           dataKey="date"
           tickFormatter={tickFormatter}
@@ -69,9 +69,10 @@ export default function TvlAreaChart({ data, color = '#5b9dff', height = 220 }: 
           strokeWidth={2}
           fill={`url(#grad-${color.replace('#', '')})`}
           dot={false}
-          activeDot={{ r: 4, fill: color, stroke: '#0a0d13', strokeWidth: 2 }}
+          activeDot={{ r: 4, fill: color, stroke: '#ffffff', strokeWidth: 2 }}
         />
       </AreaChart>
     </ResponsiveContainer>
   );
 }
+

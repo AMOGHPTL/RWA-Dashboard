@@ -42,7 +42,7 @@ export default function IssuerTable({ issuers, showRank = true }: Props) {
                   <div>
                     <Link
                       to={`/issuers/${issuer.id}`}
-                      className="font-semibold text-white transition-colors hover:text-accent-blue"
+                      className="font-semibold text-zinc-100 transition-colors hover:text-accent-blue"
                     >
                       {issuer.name}
                     </Link>
@@ -53,7 +53,7 @@ export default function IssuerTable({ issuers, showRank = true }: Props) {
                   </div>
                 </div>
               </td>
-              <td className="num py-3 pr-4 text-right font-semibold text-white">
+              <td className="num py-3 pr-4 text-right font-semibold text-zinc-100">
                 {formatTvl(issuer.tvl)}
               </td>
               <td className="py-3 pr-4 text-right">
@@ -95,3 +95,4 @@ export default function IssuerTable({ issuers, showRank = true }: Props) {
     </div>
   );
 }
+

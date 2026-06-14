@@ -79,7 +79,7 @@ export default function Assets() {
             placeholder="Search symbol or issuer…"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full rounded-lg border border-bg-border bg-bg-card py-2 pl-9 pr-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-accent-blue/60"
+            className="w-full rounded-lg border border-bg-border bg-bg-card py-2 pl-9 pr-3 text-sm text-zinc-100 placeholder-zinc-500 transition-colors focus:border-accent-blue/60"
           />
         </div>
 
@@ -191,7 +191,7 @@ export default function Assets() {
                       />
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="num font-semibold text-white">{asset.symbol}</span>
+                          <span className="num font-semibold text-zinc-100">{asset.symbol}</span>
                           <span className="badge hidden sm:inline">{asset.category}</span>
                         </div>
                         <Link
@@ -221,7 +221,7 @@ export default function Assets() {
                       <span className="text-zinc-600">—</span>
                     )}
                   </td>
-                  <td className="num py-3 pr-4 text-right font-semibold text-white">
+                  <td className="num py-3 pr-4 text-right font-semibold text-zinc-100">
                     {formatTvl(asset.marketCap)}
                   </td>
                   <td className="hidden py-3 pr-4 text-right lg:table-cell">
@@ -259,3 +259,4 @@ export default function Assets() {
     </div>
   );
 }
+
