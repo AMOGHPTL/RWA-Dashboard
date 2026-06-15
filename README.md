@@ -2,6 +2,8 @@
 
 A DefiLlama-style on-chain analytics dashboard for tokenized **Real World Assets (RWA)** — tracking issuers by TVL, holders, flows, chains, and categories. Data is sourced live from the [DeFiLlama API](https://defillama.com/docs/api) (free, no key required) with in-memory caching.
 
+![RWA Dashboard — Overview page](images/dashboard-overview.png)
+
 This is a monorepo with two parts:
 
 ```
