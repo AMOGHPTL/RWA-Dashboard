@@ -134,7 +134,7 @@ export default function Overview() {
               <span className="w-36 shrink-0 truncate font-medium text-zinc-300">{cat.category}</span>
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-bg-hover">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-accent-blue to-accent-cyan transition-all"
+                  className="h-full rounded-full bg-gradient-to-r from-accent-pink to-accent-pink-light transition-all"
                   style={{ width: `${cat.dominancePct}%` }}
                 />
               </div>
@@ -161,7 +161,7 @@ export default function Overview() {
       <div className="card">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="card-title">Top Issuers</h2>
-          <Link to="/issuers" className="text-xs font-medium text-accent-blue hover:underline">
+          <Link to="/issuers" className="text-xs font-medium text-accent-pink hover:underline">
             View all â†’
           </Link>
         </div>

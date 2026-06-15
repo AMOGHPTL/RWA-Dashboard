@@ -42,7 +42,7 @@ export default function IssuerTable({ issuers, showRank = true }: Props) {
                   <div>
                     <Link
                       to={`/issuers/${issuer.id}`}
-                      className="font-semibold text-zinc-100 transition-colors hover:text-accent-blue"
+                      className="font-semibold text-zinc-100 transition-colors hover:text-accent-pink"
                     >
                       {issuer.name}
                     </Link>

@@ -1,5 +1,5 @@
 import { issuers, deployments, CATEGORIES } from '../registry/tokens.js';
-import { getAllRwaProtocols, getAllProtocols, getProtocolHistory, getBatchPrices } from './defiLlama.js';
+import { getAllRwaProtocols, getAllProtocols, getProtocolHistory, getBatchPrices, getPriceChart } from './defiLlama.js';
 
 // Fallback market caps — only for registry entries DeFiLlama doesn't track at all.
 // Keep these sourced to a real figure and dated so they can be re-verified.
@@ -431,6 +431,53 @@ export async function getAssets() {
   }
 
   return assets.sort((a, b) => b.marketCap - a.marketCap);
+}
+
+// Single asset with detail for the asset page: the list row enriched with
+// issuer context, deployment metadata, sibling deployments, and a history
+// series (token price chart when available, else protocol market-cap history).
+export async function getAssetById(id) {
+  const assets = await getAssets();
+  const asset = assets.find(a => a.id === id);
+  if (!asset) return null;
+
+  const enriched = await getEnrichedIssuers();
+  const issuer = enriched.find(i => i.id === asset.issuerId);
+
+  // Prefer the real token price chart; fall back to protocol market-cap history.
+  let history = [];
+  let historyKind = null;
+  if (asset.contractAddress) {
+    const prices = await getPriceChart(asset.chain, asset.contractAddress);
+    if (prices.length > 1) {
+      history = prices.map(p => ({ date: p.date, value: p.price }));
+      historyKind = 'price';
+    }
+  }
+  if (history.length === 0 && issuer?.llamaSlug) {
+    const tvlHist = await getProtocolHistory(issuer.llamaSlug);
+    if (tvlHist.length > 1) {
+      history = tvlHist.map(p => ({ date: p.date, value: p.tvl }));
+      historyKind = 'marketcap';
+    }
+  }
+
+  const dep = (issuer?.assets ?? []).find(d => d.chain === asset.chain && d.symbol === asset.symbol);
+  const siblings = (issuer?.assets ?? [])
+    .filter(d => !(d.chain === asset.chain && d.symbol === asset.symbol))
+    .map(d => ({ symbol: d.symbol, chain: d.chain, contractAddress: d.contractAddress }));
+
+  return {
+    ...asset,
+    decimals: dep?.decimals ?? null,
+    launchDate: asset.launchDate ?? dep?.launchDate ?? null,
+    website: issuer?.website ?? null,
+    description: issuer?.description ?? null,
+    llamaSlug: issuer?.llamaSlug ?? null,
+    historyKind,
+    history,
+    siblings,
+  };
 }
 
 export async function getLeaderboard() {

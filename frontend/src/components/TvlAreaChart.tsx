@@ -14,19 +14,29 @@ interface Props {
   data: TvlPoint[];
   color?: string;
   height?: number;
+  /** Tooltip value formatter (defaults to USD market-cap format). */
+  formatValue?: (n: number) => string;
+  /** Y-axis tick formatter (defaults to compact USD). */
+  formatAxis?: (n: number) => string;
 }
 
-function CustomTooltip({ active, payload, label }: any) {
+function CustomTooltip({ active, payload, label, format }: any) {
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg border border-bg-border bg-bg-secondary/95 px-3 py-2 text-xs shadow-card-hover backdrop-blur">
       <p className="text-zinc-400">{shortDate(label)}</p>
-      <p className="num font-semibold text-zinc-100">{formatTvl(payload[0].value)}</p>
+      <p className="num font-semibold text-zinc-100">{format(payload[0].value)}</p>
     </div>
   );
 }
 
-export default function TvlAreaChart({ data, color = '#ec4899', height = 220 }: Props) {
+export default function TvlAreaChart({
+  data,
+  color = '#ec4899',
+  height = 220,
+  formatValue = formatTvl,
+  formatAxis = tvlTick,
+}: Props) {
   if (!data.length) return (
     <div className="flex items-center justify-center text-zinc-500 text-sm" style={{ height }}>
       No historical data available
@@ -55,13 +65,13 @@ export default function TvlAreaChart({ data, color = '#ec4899', height = 220 }: 
           tickLine={false}
         />
         <YAxis
-          tickFormatter={tvlTick}
+          tickFormatter={formatAxis}
           tick={{ fill: '#6b7280', fontSize: 11 }}
           axisLine={false}
           tickLine={false}
           width={60}
         />
-        <Tooltip content={<CustomTooltip />} />
+        <Tooltip content={<CustomTooltip format={formatValue} />} />
         <Area
           type="monotone"
           dataKey="tvl"

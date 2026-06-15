@@ -13,7 +13,7 @@
     font-feature-settings: 'cv02', 'cv03', 'cv04';
   }
   ::selection {
-    @apply bg-accent-blue/30 text-white;
+    @apply bg-accent-pink/30 text-white;
   }
   ::-webkit-scrollbar {
     @apply h-1.5 w-1.5;
@@ -30,7 +30,7 @@
   button,
   a,
   input {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 focus-visible:ring-offset-0;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink/60 focus-visible:ring-offset-0;
   }
 }
 
@@ -54,7 +54,7 @@
     @apply rounded-full border border-bg-border px-3 py-1 text-xs text-zinc-400 transition-all duration-150 hover:border-zinc-500 hover:text-zinc-200;
   }
   .chip-active {
-    @apply rounded-full border border-accent-blue/50 bg-accent-blue/15 px-3 py-1 text-xs font-medium text-accent-blue transition-all duration-150;
+    @apply rounded-full border border-accent-pink/50 bg-accent-pink/15 px-3 py-1 text-xs font-medium text-accent-pink transition-all duration-150;
   }
 
   /* Small tag/badge */
@@ -87,6 +87,6 @@
 
   /* Gradient brand text */
   .text-gradient {
-    @apply bg-gradient-to-r from-accent-blue via-accent-cyan to-accent-purple bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-accent-pink via-accent-pink-light to-accent-pink-dark bg-clip-text text-transparent;
   }
 }

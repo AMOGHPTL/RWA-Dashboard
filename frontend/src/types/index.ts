@@ -89,6 +89,21 @@ export interface Asset {
   color: string;
 }
 
+export interface AssetHistoryPoint {
+  date: string;
+  value: number;
+}
+
+export interface AssetDetail extends Asset {
+  decimals: number | null;
+  website: string | null;
+  description: string | null;
+  llamaSlug: string | null;
+  historyKind: 'price' | 'marketcap' | null;
+  history: AssetHistoryPoint[];
+  siblings: { symbol: string; chain: string; contractAddress: string }[];
+}
+
 export interface LeaderboardData {
   byTvl: (Issuer & { rank: number })[];
   topGainers24h: Issuer[];

@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TrendingUp, TrendingDown, Trophy, Zap, BarChart2, Link2 } from 'lucide-react';
 import { useApi } from '../hooks/useApi';
@@ -37,7 +37,7 @@ function MoverRow({ issuer, showChange }: { issuer: Issuer; showChange: number }
           name={issuer.name}
         />
         <div>
-          <Link to={`/issuers/${issuer.id}`} className="text-sm font-semibold text-zinc-100 transition-colors hover:text-accent-blue">
+          <Link to={`/issuers/${issuer.id}`} className="text-sm font-semibold text-zinc-100 transition-colors hover:text-accent-pink">
             {issuer.name}
           </Link>
           <p className="text-[11px] text-zinc-500">{issuer.category}</p>
@@ -83,7 +83,7 @@ export default function Leaderboard() {
             onClick={() => setTab(key)}
             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 ${
               tab === key
-                ? 'bg-accent-blue/15 text-accent-blue'
+                ? 'bg-accent-pink/15 text-accent-pink'
                 : 'text-zinc-500 hover:text-zinc-200'
             }`}
           >
@@ -128,7 +128,7 @@ export default function Leaderboard() {
                             name={issuer.name}
                           />
                           <div>
-                            <Link to={`/issuers/${issuer.id}`} className="font-semibold text-zinc-100 transition-colors hover:text-accent-blue">
+                            <Link to={`/issuers/${issuer.id}`} className="font-semibold text-zinc-100 transition-colors hover:text-accent-pink">
                               {issuer.name}
                             </Link>
                             <p className="text-[11px] text-zinc-500">{issuer.category}</p>
@@ -142,7 +142,7 @@ export default function Leaderboard() {
                         <div>
                           <span className="num text-xs text-zinc-300">{share.toFixed(1)}%</span>
                           <div className="ml-auto mt-1 h-1 w-20 overflow-hidden rounded-full bg-bg-hover">
-                            <div className="h-full rounded-full bg-gradient-to-r from-accent-blue to-accent-cyan" style={{ width: `${share}%` }} />
+                            <div className="h-full rounded-full bg-gradient-to-r from-accent-pink to-accent-pink-light" style={{ width: `${share}%` }} />
                           </div>
                         </div>
                       </td>
@@ -201,7 +201,7 @@ export default function Leaderboard() {
           {/* Top gainers 7d */}
           <div className="card">
             <h2 className="card-title mb-3 flex items-center gap-1.5">
-              <Zap size={14} className="text-accent-blue" />
+              <Zap size={14} className="text-accent-pink" />
               Top Gainers 7d
             </h2>
             {data.topGainers7d.length === 0 ? (

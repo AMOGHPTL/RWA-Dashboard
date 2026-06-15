@@ -111,6 +111,46 @@ const CHAIN_PREFIX = {
   Tron: 'tron',
 };
 
+// Daily price history for a single token, used by the asset detail page.
+// Returns [{ date, price }] oldest→newest, or [] when unavailable.
+// The coins chart endpoint caps each call at ~365 daily points, so we page
+// backwards in 365-day windows to assemble multi-year history.
+export async function getPriceChart(chain, address, days = 1825) {
+  const prefix = CHAIN_PREFIX[chain];
+  if (!prefix || !address || address.length < 10 || address.includes('_')) return [];
+
+  const key = `${prefix}:${address}`;
+  const cacheKey = `chart_${key}_${days}`;
+  const hit = cache.get(cacheKey);
+  if (hit && Date.now() - hit.ts < TTL) return hit.data;
+
+  const WINDOW = 365;
+  const now = Math.floor(Date.now() / 1000);
+  const byDate = new Map();
+
+  try {
+    for (let offset = 0; offset < days; offset += WINDOW) {
+      const span = Math.min(WINDOW, days - offset);
+      const start = now - (offset + span) * 86400;
+      const data = await fetchJson(`${COINS}/chart/${key}?start=${start}&span=${span}&period=1d`);
+      const prices = data.coins?.[key]?.prices ?? [];
+      if (prices.length === 0) break; // no data this far back → stop paging
+      for (const p of prices) {
+        const date = new Date(p.timestamp * 1000).toISOString().split('T')[0];
+        byDate.set(date, p.price);
+      }
+    }
+  } catch {
+    // keep whatever was collected before the failure
+  }
+
+  const out = Array.from(byDate.entries())
+    .map(([date, price]) => ({ date, price }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  cache.set(cacheKey, { data: out, ts: Date.now() });
+  return out;
+}
+
 export async function getBatchPrices(tokens) {
   const result = new Map();
   const queryable = tokens.filter(t => {

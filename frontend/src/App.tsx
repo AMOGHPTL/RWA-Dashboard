@@ -5,6 +5,7 @@ import { PageSkeleton } from './components/Skeleton';
 
 const Overview = lazy(() => import('./pages/Overview'));
 const Assets = lazy(() => import('./pages/Assets'));
+const AssetDetail = lazy(() => import('./pages/AssetDetail'));
 const Issuers = lazy(() => import('./pages/Issuers'));
 const IssuerDetail = lazy(() => import('./pages/IssuerDetail'));
 const Categories = lazy(() => import('./pages/Categories'));
@@ -21,6 +22,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Overview />} />
               <Route path="/assets" element={<Assets />} />
+              <Route path="/assets/:id" element={<AssetDetail />} />
               <Route path="/issuers" element={<Issuers />} />
               <Route path="/issuers/:id" element={<IssuerDetail />} />
               <Route path="/categories" element={<Categories />} />

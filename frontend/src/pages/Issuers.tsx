@@ -43,7 +43,7 @@ export default function Issuers() {
             placeholder="Search issuers…"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="rounded-lg border border-bg-border bg-bg-card py-2 pl-9 pr-3 text-sm text-zinc-100 placeholder-zinc-500 transition-colors focus:border-accent-blue/60"
+            className="rounded-lg border border-bg-border bg-bg-card py-2 pl-9 pr-3 text-sm text-zinc-100 placeholder-zinc-500 transition-colors focus:border-accent-pink/60"
           />
         </div>
         <div className="flex flex-wrap gap-1.5">

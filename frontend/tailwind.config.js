@@ -12,15 +12,14 @@ export default {
           hover: '#fce7f3',     // subtle pink hover wash
           border: '#f0d9e6',    // soft pink hairline / card edge
         },
-        // Pink-forward accents (blue/purple/cyan repurposed as pink shades
-        // so existing gradients become a pink ramp)
+        // Pink ramp used for brand accents, gradients, links, and active states
         accent: {
-          blue: '#ec4899',   // primary pink
-          green: '#16a34a',  // darker green for contrast on white
-          red: '#e11d48',    // rose
+          pink: '#ec4899',          // primary pink
+          'pink-light': '#f472b6',  // lighter pink (gradient mid)
+          'pink-dark': '#db2777',   // deeper magenta-pink (gradient end)
+          green: '#16a34a',         // darker green for contrast on white
+          red: '#e11d48',           // rose
           yellow: '#d97706',
-          purple: '#db2777', // deep magenta-pink
-          cyan: '#f472b6',   // light pink
         },
         // Inverted neutral ramp: the app was authored for a dark theme where
         // low numbers (zinc-100) meant bright text. Inverting keeps that

@@ -9,6 +9,7 @@ import {
   Trophy,
   Sparkles,
 } from "lucide-react";
+import logo from "../assets/logoClaude.svg";
 
 const links = [
   { to: "/", label: "Overview", icon: BarChart3 },
@@ -38,17 +39,19 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        <NavLink to="/" className="group flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent-blue to-accent-purple shadow-glow transition-transform duration-200 group-hover:scale-105">
-            <Sparkles size={15} className="text-white" />
-          </div>
-          <div className="leading-tight">
-            <span className="block text-sm font-bold tracking-tight text-zinc-100">
-              ScripFi <span className="text-gradient">RWA</span>
-            </span>
+        <NavLink to="/" className="group flex items-center gap-[8px]">
+          {/* <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-accent-pink to-accent-pink-dark shadow-glow transition-transform duration-200 group-hover:scale-105">
+            <Sparkles size={24} className="text-white" />
+          </div> */}
+          <img src={logo} alt="" className="w-[36px]" />
+          {/* <div className="flex items-center gap-[10px]">
+            <span className="text-pink-500 font-[500] text-[32px]">RWA</span>
             <span className="hidden text-[10px] font-medium text-zinc-500 sm:block">
               on-chain analytics
             </span>
+          </div> */}
+          <div>
+            <p className="text-pink-500 font-[500] text-[24px]">ScripFi</p>
           </div>
         </NavLink>
 
@@ -61,7 +64,7 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150 ${
                   isActive
-                    ? "bg-accent-blue/15 text-accent-blue"
+                    ? "bg-accent-pink/15 text-accent-pink"
                     : "text-zinc-400 hover:bg-bg-hover hover:text-zinc-100"
                 }`
               }

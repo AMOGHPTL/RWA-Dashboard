@@ -1,10 +1,11 @@
-﻿import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Globe, TrendingUp, TrendingDown } from 'lucide-react';
 import { useApi } from '../hooks/useApi';
 import TvlAreaChart from '../components/TvlAreaChart';
 import ErrorBanner from '../components/ErrorBanner';
 import IssuerLogo from '../components/IssuerLogo';
+import RangeSelector, { type Range } from '../components/RangeSelector';
 import { PageSkeleton } from '../components/Skeleton';
 import { formatTvl, formatPct, formatApy, formatNumber, formatDate, truncateAddress } from '../utils/format';
 import type { Issuer } from '../types';
@@ -12,6 +13,7 @@ import type { Issuer } from '../types';
 export default function IssuerDetail() {
   const { id } = useParams<{ id: string }>();
   const { data: issuer, loading, error, refetch } = useApi<Issuer>(`/api/issuers/${id}`);
+  const [range, setRange] = useState<Range>(null);
 
   const change30d = useMemo(() => {
     const h = issuer?.history;
@@ -112,9 +114,12 @@ export default function IssuerDetail() {
 
       {/* TVL history chart */}
       <div className="card">
-        <h2 className="card-title mb-3">Market Cap History</h2>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="card-title">Market Cap History</h2>
+          <RangeSelector value={range} onChange={setRange} />
+        </div>
         <TvlAreaChart
-          data={issuer.history ?? []}
+          data={range ? (issuer.history ?? []).slice(-range) : (issuer.history ?? [])}
           color={issuer.color}
           height={220}
         />
@@ -139,7 +144,7 @@ export default function IssuerDetail() {
                 <tr key={idx} className="border-b border-bg-border/40 last:border-0">
                   <td className="py-2.5 pr-4 font-medium text-zinc-100">{asset.chain}</td>
                   <td className="py-2.5 pr-4">
-                    <span className="num rounded-md bg-accent-blue/10 px-1.5 py-0.5 text-xs font-medium text-accent-blue">
+                    <span className="num rounded-md bg-accent-pink/10 px-1.5 py-0.5 text-xs font-medium text-accent-pink">
                       {asset.symbol}
                     </span>
                   </td>
@@ -177,7 +182,7 @@ export default function IssuerDetail() {
                     </div>
                     <div className="h-1.5 overflow-hidden rounded-full bg-bg-hover">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-accent-blue to-accent-cyan"
+                        className="h-full rounded-full bg-gradient-to-r from-accent-pink to-accent-pink-light"
                         style={{ width: `${pct}%` }}
                       />
                     </div>

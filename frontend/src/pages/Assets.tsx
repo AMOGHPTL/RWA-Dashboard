@@ -7,7 +7,7 @@ import ErrorBanner from '../components/ErrorBanner';
 import EmptyState from '../components/EmptyState';
 import IssuerLogo from '../components/IssuerLogo';
 import { TableSkeleton } from '../components/Skeleton';
-import { formatTvl, formatPct, formatApy, formatNumber, truncateAddress } from '../utils/format';
+import { formatTvl, formatPct, formatApy, formatNumber, formatPrice, truncateAddress, explorerUrl } from '../utils/format';
 import type { Asset } from '../types';
 
 type SortKey = 'marketCap' | 'change24h' | 'change7d' | 'apy' | 'holderCount';
@@ -18,7 +18,7 @@ const ALL_CATEGORIES = ['All', 'Tokenized Treasury', 'Private Credit', 'Real Est
 
 function SortIcon({ active, dir }: { active: boolean; dir: SortDir }) {
   if (!active) return <ChevronDown size={11} className="text-zinc-600" />;
-  return dir === 'desc' ? <ChevronDown size={11} className="text-accent-blue" /> : <ChevronUp size={11} className="text-accent-blue" />;
+  return dir === 'desc' ? <ChevronDown size={11} className="text-accent-pink" /> : <ChevronUp size={11} className="text-accent-pink" />;
 }
 
 export default function Assets() {
@@ -79,7 +79,7 @@ export default function Assets() {
             placeholder="Search symbol or issuer…"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full rounded-lg border border-bg-border bg-bg-card py-2 pl-9 pr-3 text-sm text-zinc-100 placeholder-zinc-500 transition-colors focus:border-accent-blue/60"
+            className="w-full rounded-lg border border-bg-border bg-bg-card py-2 pl-9 pr-3 text-sm text-zinc-100 placeholder-zinc-500 transition-colors focus:border-accent-pink/60"
           />
         </div>
 
@@ -191,12 +191,17 @@ export default function Assets() {
                       />
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="num font-semibold text-zinc-100">{asset.symbol}</span>
+                          <Link
+                            to={`/assets/${encodeURIComponent(asset.id)}`}
+                            className="num font-semibold text-zinc-100 transition-colors hover:text-accent-pink"
+                          >
+                            {asset.symbol}
+                          </Link>
                           <span className="badge hidden sm:inline">{asset.category}</span>
                         </div>
                         <Link
                           to={`/issuers/${asset.issuerId}`}
-                          className="text-[11px] text-zinc-500 transition-colors hover:text-accent-blue"
+                          className="text-[11px] text-zinc-500 transition-colors hover:text-accent-pink"
                         >
                           {asset.issuerName}
                         </Link>
@@ -207,9 +212,9 @@ export default function Assets() {
                     <span className="badge text-zinc-300">{asset.chain}</span>
                   </td>
                   <td className="hidden py-3 pr-4 md:table-cell">
-                    {asset.contractAddress ? (
+                    {explorerUrl(asset.chain, asset.contractAddress) ? (
                       <a
-                        href={`https://etherscan.io/address/${asset.contractAddress}`}
+                        href={explorerUrl(asset.chain, asset.contractAddress)!}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="num inline-flex items-center gap-1 text-xs text-zinc-500 transition-colors hover:text-zinc-300"
@@ -226,7 +231,7 @@ export default function Assets() {
                   </td>
                   <td className="hidden py-3 pr-4 text-right lg:table-cell">
                     {asset.price != null
-                      ? <span className="num text-zinc-300">${asset.price < 0.01 ? asset.price.toExponential(2) : asset.price.toLocaleString('en-US', { maximumFractionDigits: 4 })}</span>
+                      ? <span className="num text-zinc-300">{formatPrice(asset.price)}</span>
                       : <span className="text-zinc-600">—</span>
                     }
                   </td>

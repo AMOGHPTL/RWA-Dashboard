@@ -1,4 +1,4 @@
-﻿export const RANGES = [
+export const RANGES = [
   { label: '30d', days: 30 },
   { label: '90d', days: 90 },
   { label: 'All', days: null },
@@ -20,7 +20,7 @@ export default function RangeSelector({ value, onChange }: Props) {
           onClick={() => onChange(days)}
           className={`rounded-md px-2.5 py-1 text-xs font-medium transition-all duration-150 ${
             value === days
-              ? 'bg-accent-blue/15 text-accent-blue'
+              ? 'bg-accent-pink/15 text-accent-pink'
               : 'text-zinc-500 hover:text-zinc-200'
           }`}
         >
